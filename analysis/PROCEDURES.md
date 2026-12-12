@@ -297,3 +297,30 @@ Extra check made during the review (hypergeometric test of each module's genes p
 - `scripts/04a_panda_networks.R` was killed by the kernel during "Normalizing networks..." on the first network (GTEx). `dmesg`: "Memory cgroup out of memory: Killed process (R) anon-rss 10.8 GB".
 - The interactive SLURM job (12262990, partition `normal`) has 2 CPUs, 10,736 MB memory and a 4-hour limit ending 2026-12-11 01:16.
 - No PANDA output exists yet. Nothing else was affected.
+
+## 13. Module calls: PROPOSED, awaiting team confirmation (proposal III.c)
+
+Script: `scripts/05d_module_preservation.R`; log `results/05d_log.txt`. Proposed calls with reasons: `results/05_module_calls_proposed.csv` (column `team_decision` left blank).
+
+- Added evidence: whether each module's genes remain co-expressed in the other subtype. Mean pairwise Pearson correlation in both subtypes, its z-score against 200 random same-size sets of the 5,622 DEGs (seed 280), and the correlation of the two correlation patterns. This is a simplified check, not `WGCNA::modulePreservation`.
+- Proposed: 18 common, 4 LUSC-specific (red, magenta, purple, pink), 2 unresolved (LUAD green, brown), no clear LUAD-specific module.
+- Weakest retention in the other subtype: LUSC magenta (z 0.5), red (z 5.4), greenyellow (z 5.6). Every LUAD module has z > 21 in LUSC.
+
+Table: `results/05_module_preservation.csv`.
+
+## 14. PANDA run 2 (proposal III.b): GTEx complete, LUAD and LUSC in progress
+
+- Run on a shared 56-core, 219 GB machine in a separate conda env `bst280` (R 4.5, `netZooR` 1.14.2, OpenBLAS). Same PANDA parameters, genes, TFs and samples as section 9.
+- `scripts/04a_panda_networks.R` now reads its base folder from `BST280_BASE` (default unchanged) and accepts group names as arguments. One group per process, 60 GB address-space cap, 8 threads, `nice` 10.
+- GTEx: converged after iteration 38 (hamming 0.00096), 63 min, peak memory 28.0 GB. Output 802 x 16,195, no missing values, range -6.68 to 14.17. Log: `results/04a_run2_GTEx_log.txt`.
+
+## 15. Decision on the two unresolved LUAD modules (confirmed)
+
+LUAD brown (LUAD-3) and LUAD green (LUAD-5) are called **LUAD-specific**. Recorded in the `team_decision` column of `results/05_module_calls_proposed.csv`; the original proposal (unresolved, low confidence) is kept beside it. The other 22 calls still await confirmation.
+
+- Meaning of the call: no equivalent LUSC module. Hubs shared with the closest LUSC module: 0 of 7 (brown), 1 of 22 (green). Pathway Jaccard 0.057 and 0.124.
+- Limit, to be reported with the call: the genes are still co-expressed in LUSC (density retained 0.72 and 0.69; z 39.2 and 21.3 against random gene sets). The grouping is LUAD-specific; the co-expression is not absent in LUSC. Few genes are strict LUAD-specific DEGs (23 of 661, 13 of 446).
+
+Update to section 14: LUAD complete. Converged after iteration 40 (hamming 0.00083), 61 min, peak memory 27.9 GB; 802 x 16,195, no missing values, range -8.36 to 14.31. Log: `results/04a_run2_LUAD_log.txt`. LUSC was still running at this commit.
+
+Numbered module tables (number = size rank within each network, 0 = unassigned): `results/05_{LUAD,LUSC}_module_table.csv`, `results/05_module_tables.pdf`.
