@@ -324,3 +324,9 @@ LUAD brown (LUAD-3) and LUAD green (LUAD-5) are called **LUAD-specific**. Record
 Update to section 14: LUAD complete. Converged after iteration 40 (hamming 0.00083), 61 min, peak memory 27.9 GB; 802 x 16,195, no missing values, range -8.36 to 14.31. Log: `results/04a_run2_LUAD_log.txt`. LUSC was still running at this commit.
 
 Numbered module tables (number = size rank within each network, 0 = unassigned): `results/05_{LUAD,LUSC}_module_table.csv`, `results/05_module_tables.pdf`.
+
+## 16. PANDA run 2: all three networks complete (supersedes the in-progress notes in section 14)
+
+- LUSC: converged after iteration 39 (hamming 0.00094), 61 min, peak memory 27.9 GB; 802 x 16,195, no missing values, range -8.62 to 13.94. Log: `results/04a_run2_LUSC_log.txt`.
+- The three networks have identical TF and gene order. Edge-weight correlation: GTEx-LUAD 0.922, GTEx-LUSC 0.919, LUAD-LUSC 0.968. The shared motif prior and the TCGA/GTEx study difference both contribute to these values.
+- Outputs: `results/04_panda_{GTEx,LUAD,LUSC}_regnet.rds` (Git LFS). Differential targeting has not been computed yet.
