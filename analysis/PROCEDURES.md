@@ -411,12 +411,17 @@ Implementation notes:
 - Our scan and UCSC's JASPAR 2024 track disagree in the promoter: we call 1 ZNF182 and 1 ZNF879 hit (matrices the
   track does not carry) and the track lists FOXD2, IRF1 and ZNF418 rows that fall below our p < 5e-5 cutoff. Both
   are in `results/06_sox2_motif_vs_ucsc_jaspar2024.csv`; the promoter figure draws every track row for comparison.
+- The live UCSC views were agreed as part of IV.b. The custom-track file is served from this branch's raw GitHub
+  URL and the three view links are in `results/06_sox2_ucsc_links.md`; the file returns HTTP 200 and the links were
+  built from it, but UCSC answers automated requests with a Cloudflare human check, so no screenshot was taken from
+  this session. Opening a link in a normal browser clears the check. The same two views are drawn from the same
+  data, without the browser, in `figures/06_sox2_locus_50kb.png` and `figures/06_sox2_locus_promoter.png`.
 - The ±2 Mb window holds 109 Ensembl genes but only 15 survive 01's expression filter, so the neighbourhood panel
   is a thin picture of the 3q26 amplicon and should not be read as a copy-number profile.
 
 Outputs: `scripts/06_sox2_deep_dive.R`; `results/06_sox2_*` (summary.md, expression_summary,
 coexpression, neighbourhood_2Mb, panda_regulators, targets, targets_onto_modules, targets_vs_DEGs, motif_hits,
-motif_summary, motif_vs_ucsc_jaspar2024, literature.md, ucsc_custom_tracks.txt, log.txt), `results/06_sox2_external/`,
+motif_summary, motif_vs_ucsc_jaspar2024, literature.md, ucsc_custom_tracks.txt, ucsc_links.md, log.txt), `results/06_sox2_external/`,
 and `figures/06_sox2_*.png` (8 figures). The script also writes `results/06_sox2_summary_numbers.rds`, every
 number of the section as one R object; it is gitignored because `*.rds` is LFS-tracked and it duplicates
 summary.md and the CSVs. Re-run the script to get it back.
