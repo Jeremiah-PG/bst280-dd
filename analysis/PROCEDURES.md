@@ -372,3 +372,51 @@ Figures (`figures/`):
 
 - `04b_scatter_LUAD_vs_LUSC_change.png`: one panel per module, coloured by top-20 status, module TFs labelled, the five highlighted TFs boxed.
 - `04b_ranked_{module}.png`: six files; top 20 gained and lost per comparison, filled points = FDR < 0.05.
+
+## 18. SOX2 deep dive (proposal section IV)
+
+Gene choice: SOX2 was picked after section 17's differential-TF work. It is a hub of LUSC magenta (kME 0.86, rank 2
+of 220 members), that module is called LUSC-specific, and SOX2's targeting of it gains significantly in LUSC vs GTEx
+(04b rank 138, FDR 1e-8) but not in LUAD (FDR 0.55). The LUAD-side alternatives were weaker on every one of those counts.
+
+Decisions (confirmed by the team on 2026-12-12, before any computation):
+
+- **Parts.** IV.a (NCBI Gene record and PubMed) and IV.b (UCSC tracks), plus SOX2 in this project's own data.
+  No clinical variables: no stage, sex, age or survival anywhere in this section.
+- **Comparisons.** LUSC vs GTEx and LUAD vs GTEx only, positive meaning higher or stronger in the tumour.
+  No LUAD vs LUSC contrast (the team dropped it explicitly).
+- **Genes.** SOX2 alone; partners and neighbours appear only as context.
+- **Predicted regulators.** The 10 TFs with the largest PANDA edge gain to SOX2 in LUSC vs GTEx among the 52 of
+  802 TFs whose motif prior links them to SOX2: ZNF22, ZNF613, ZKSCAN2, ZNF879, ZNF182, HMG20B, ZNF418, ARID5B, FOXD2, IRF1.
+- **SOX2's own targets.** Top and bottom 5% of SOX2's out-edge change over all 16,195 PANDA genes, 810 each way,
+  the same rule as section 17.
+- **Windows (GRCh38).** Promoter TSS −1 kb/+500 bp; enhancer window gene ±50 kb; overview gene ±2 Mb.
+- **Motif hits.** JASPAR 2024 matrices scanned on the hg38 sequence with motifmatchr (MOODS), p < 5e-5, background
+  from the window's own base composition, beside UCSC's own JASPAR 2024 track.
+- **Public data.** cBioPortal (TCGA PanCancer Atlas LUSC and LUAD), GTEx Portal v8, Human Protein Atlas; also
+  Ensembl, InterPro and UCSC annotation. All saved under `results/06_sox2_external/`; see SOURCES.md there.
+- **Literature.** About 12 key papers, each paraphrased with its PMID.
+
+Implementation notes:
+
+- `scripts/06_sox2_deep_dive.R` reads only this repo's files. Every public dataset was fetched once and committed,
+  so the script re-runs offline and the numbers cannot drift under it.
+- Only 5 of the 10 predicted regulators have a JASPAR matrix (IRF1 MA0050.4, FOXD2 MA0847.4, ZNF418 MA1980.1 from
+  CORE; ZNF879 UN1262.1 and ZNF182 UN0597.1 from UNVALIDATED). The other five, ZNF22, ZNF613, ZKSCAN2, HMG20B and
+  ARID5B, have none in any JASPAR collection, so no motif position can be drawn for them. The IRF1 matrix is the
+  mouse one, which is what the UCSC JASPAR 2024 track also uses for IRF1.
+- Motif hits are reported with the share falling in RepeatMasker repeats, because the two UNVALIDATED matrices are
+  low-complexity: ZNF182 gives 518 hits (50x chance, 85% in repeats) and ZNF879 156 (15x, 84%). Those two should be
+  read as noise rather than as evidence of binding. See `results/06_sox2_motif_summary.csv`.
+- Our scan and UCSC's JASPAR 2024 track disagree in the promoter: we call 1 ZNF182 and 1 ZNF879 hit (matrices the
+  track does not carry) and the track lists FOXD2, IRF1 and ZNF418 rows that fall below our p < 5e-5 cutoff. Both
+  are in `results/06_sox2_motif_vs_ucsc_jaspar2024.csv`; the promoter figure draws every track row for comparison.
+- The ±2 Mb window holds 109 Ensembl genes but only 15 survive 01's expression filter, so the neighbourhood panel
+  is a thin picture of the 3q26 amplicon and should not be read as a copy-number profile.
+
+Outputs: `scripts/06_sox2_deep_dive.R`; `results/06_sox2_*` (summary.md, expression_summary,
+coexpression, neighbourhood_2Mb, panda_regulators, targets, targets_onto_modules, targets_vs_DEGs, motif_hits,
+motif_summary, motif_vs_ucsc_jaspar2024, literature.md, ucsc_custom_tracks.txt, log.txt), `results/06_sox2_external/`,
+and `figures/06_sox2_*.png` (8 figures). The script also writes `results/06_sox2_summary_numbers.rds`, every
+number of the section as one R object; it is gitignored because `*.rds` is LFS-tracked and it duplicates
+summary.md and the CSVs. Re-run the script to get it back.
