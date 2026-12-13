@@ -102,11 +102,16 @@ itself** drops when TP63 is knocked down in KYSE70 ([Watanabe 2014](https://doi.
 KYSE70 and TT are two of the very lines whose binding sites appear in our panel. So the amplified gene is
 also a target of its own squamous partner network, not just a passenger of the amplicon.
 
-The negative one, which you should say out loud: **none of our 10 PANDA-predicted regulators has a single
-ChIP-seq binding site in this window** in UniBind, and our JASPAR motif hits overlap real binding sites
-only 5% of the time against a 9.1% background — if anything, depleted. Only 5 of the 10 regulators have a
-JASPAR matrix at all, and two of those are low-complexity matrices whose hits are ~85% inside repeats.
-The regulator list is a network prediction and should be presented as a hypothesis, not as binding.
+The negative one, which you should say out loud: **no ChIP-seq confirms any of the 10 PANDA-predicted
+regulators at this locus**, and for 7 of them there is no public binding data to test it with. Only 3 of the
+10 have been profiled at all, none in lung: IRF1 (UniBind; blood and endothelial cells) has no site in the
+window; ZNF22 (GEO; HEK293T CUT&RUN) has no peak within 1.4 Mb of SOX2, and its older HEK293 ChIP-seq sits at
+chance; ZNF418 (GEO; one HEK293 ChIP-seq) has two peaks in the window, neither at the promoter and neither on
+any of its 21 motif hits. Only 5 of the 10 have a JASPAR matrix (in UCSC's JASPAR track, 3), and two of those
+are low-complexity matrices whose hits are ~85% inside repeats. Our motif hits also overlap real binding sites
+of any factor only 4.8% of the time against a 9.1% background. The regulator list is a network prediction:
+present it as a hypothesis that ChIP-seq in a squamous line would test. Full table:
+`06_sox2_regulator_evidence.csv`.
 
 Panel b is the cleanest subtype result in the whole deep dive: the sign flip is unanimous across ten
 independent TFs. Panel c shows SOX2's targets behave as a driver's should — it gains the genes the tumour
@@ -126,6 +131,10 @@ SOX2 sites.
   so this is not a copy-number profile.
 - **Normal tissue.** `06_sox2_gtex_tissues.png`. Brain and oesophageal mucosa are the high-SOX2 tissues;
   lung is 34th of 54. The LUSC level is a squamous-foregut programme appearing where it is normally absent.
+- **If asked whether the predicted regulators are real.** Nothing public supports them yet. Per regulator:
+  motif, binding data and literature are in `06_sox2_regulator_evidence.csv`. PubMed links none of the 10 to
+  SOX2 regulation: no paper pairs SOX2 with 8 of them, and the 3 papers each with FOXD2 and IRF1 are incidental
+  (listed in `06_sox2_literature.md`).
 - **Mouse genetics, if asked whether SOX2 is sufficient.** Not alone: Sox2 delivered to mouse lung gives
   squamous tumours only against Lkb1 loss ([Mukhopadhyay 2014](https://doi.org/10.1016/j.celrep.2014.05.036)),
   and with Pten and Cdkn2ab loss SOX2, not FGFR1, produces tumours resembling human LUSC
@@ -137,7 +146,8 @@ SOX2 sites.
 
 ## The caveats to keep in your pocket
 
-1. Half the predicted regulators have no JASPAR matrix, and none of the 10 has ChIP-seq evidence here.
+1. Half the predicted regulators have no JASPAR matrix. Only IRF1, ZNF22 and ZNF418 have public binding data,
+   none of it from lung, and none binds at SOX2; the other 7 cannot be tested with public data.
 2. Two of the five scanned matrices are low-complexity; their hits are repeat artefacts.
 3. One normal control, GTEx lung, from a different study than TCGA: subtype biology and study effect are
    not separable here.

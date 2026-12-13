@@ -130,7 +130,7 @@ g3 <- ggplot(hb) + pb + geom_col(aes(kb(P$win[1] + bin * 2500 + 1250), n), width
   theme(plot.margin = margin(2, 6, 2, 6), axis.title.y = element_blank()) +
   labs(x = "distance from the SOX2 TSS (kb)          yellow band = promoter") +
   annotate("text", x = xw[1] + 1, y = max(hb$n) * 1.70, hjust = 0, vjust = 1, size = S18 / .pt, fontface = "bold",
-           label = "our predicted-regulator motif hits per 2.5 kb: none of the 10 binds here")
+           label = "our predicted-regulator motif hits per 2.5 kb: none confirmed by ChIP-seq")
 p2a <- wrap_elements(full = (g1 / g2 / g3) + plot_layout(heights = c(1, 1, 1.4)))
 
 reg <- fread(file.path(res, "06_sox2_panda_regulators.csv"))[predicted_regulator == TRUE]
@@ -155,8 +155,9 @@ p2c <- ggplot(fi, aes(odds_ratio, lab, colour = grp)) +
   labs(x = "odds ratio (95% CI), log scale", y = NULL, title = "The genes it gains are the tumour's up-genes")
 # Methods: 07_slide2_sox2_where_it_acts.png
 # 1. a: ENCODE cCREs from the UCSC Genome Browser (hg38); SOX2's own binding sites are UniBind Robust ChIP-seq calls in this window, one point per distinct position, coloured by whether the dataset's cell line is a squamous carcinoma line; the bottom track counts this project's JASPAR 2024 motif hits (p < 5e-5) for the five predicted regulators JASPAR covers, per 2.5 kb.
-# 2. b: PANDA edge weight from each predicted regulator to SOX2 (04), tumour minus GTEx lung.
-# 3. c: Fisher's exact odds ratio, with 95% CI, of SOX2's gained targets (top 5% of out-edge change) against 02's up- and down-regulated calls in the same comparison; universe = the 16,195 PANDA genes.
+# 2. a, bottom track label: from 06c and results/06_sox2_regulator_evidence.csv, not computed here. Only IRF1, ZNF22 and ZNF418 have public binding data (UniBind or GEO; none in lung) and none binds at the SOX2 promoter or on these motif hits; the other 7 have no binding data.
+# 3. b: PANDA edge weight from each predicted regulator to SOX2 (04), tumour minus GTEx lung.
+# 4. c: Fisher's exact odds ratio, with 95% CI, of SOX2's gained targets (top 5% of out-edge change) against 02's up- and down-regulated calls in the same comparison; universe = the 16,195 PANDA genes.
 p2 <- (p2a / (p2b | p2c)) + plot_layout(heights = c(1, 1)) +
   plot_annotation(tag_levels = "a",
     title = "Where SOX2 acts: its own locus, and a network that flips between subtypes",

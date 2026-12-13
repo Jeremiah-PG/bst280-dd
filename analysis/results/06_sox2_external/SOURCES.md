@@ -31,6 +31,22 @@ Coordinates are GRCh38 / hg38. UCSC tables keep UCSC's 0-based, half-open `chrom
 | `cbioportal_SOX2_mutations.csv` | cBioPortal | the 4 SOX2 missense mutations across both cohorts (M45L, R53S, K124R in LUSC; G144R in LUAD) |
 | `gtex_v8_SOX2_tissue_summary.csv`, `gtex_v8_SOX2_per_sample_tpm.csv.gz` | GTEx Portal, release v8 | SOX2 TPM in each of 54 normal tissues, 17,382 samples |
 
+## Binding evidence for the 10 predicted regulators (13 Dec 2026)
+
+Gathered to test whether any PANDA-predicted regulator binds the SOX2 locus. The combined verdict is in
+`../06_sox2_regulator_evidence.csv`; the peak check reruns offline with `scripts/06c_regulator_chip_at_sox2.py`.
+
+| File | Source | What it holds |
+|---|---|---|
+| `unibind_robust_gene+-50kb.csv`, `unibind_SOX2_selfbinding_sites.csv` | UniBind Robust collection, via its UCSC track hub | every ChIP-seq-derived TF binding site in the gene ±50 kb window (4,360 from 170 factors), and SOX2's own 39. UniBind lists ChIP-seq only for factors with a JASPAR matrix: of the 10 regulators only IRF1 has datasets (9 human: K562, monocyte-derived macrophages, HAEC, CD14+ monocytes) |
+| `geo_chip_samples_per_regulator.csv` | NCBI GEO, E-utilities search of sample titles (`"<TF>"[Title] AND (chip OR chip-exo OR cut&run)[Title] AND gsm[ETYP] AND "Homo sapiens"[Organism]`) | ChIP-seq or CUT&RUN samples per regulator: IRF1 27, ZNF22 7, ZNF418 1, all others 0. FOXD2's 7 title hits are H3K4me1 ChIP in FOXD2-perturbed HCT116 cells, not FOXD2 binding. A title search can miss samples named otherwise, and ENCODE's own portal was not searched |
+| `geo_peaks_at_sox2.csv` | NCBI GEO supplementary peak files: GSE76494 (GFP-tagged ChIP-seq in HEK293, MACS v1.4, **hg19**; Schmitges et al. 2016, PMID 27852650) and GSE249245 (V5-tagged CUT&RUN in HEK293T, MACS2 narrowPeak, **hg38**; PMID 39303722) | per sample: peaks genome-wide, in the SOX2 gene ±50 kb window and in the promoter, the count expected by chance, and the nearest peak. Builds are those each series' data-processing lines state; the SOX2 TSS in each build is RefSeq NM_003106 from UCSC `refGene` (hg19 181,429,713; hg38 181,711,925) |
+
+The UCSC `jaspar2026` track (UCSC's current default JASPAR subtrack) was also queried over the window: it holds sites
+for IRF1, FOXD2 and ZNF418 only, the same 3 as JASPAR 2024 CORE, so JASPAR 2026 adds no matrix for the other 7.
+PubMed was searched as `<TF>[tiab] AND SOX2[tiab]` for each regulator (counts in the evidence table).
+NCBI's data come with its [disclaimer and copyright notice](https://www.ncbi.nlm.nih.gov/home/about/policies/).
+
 ## Attribution and terms
 
 - JASPAR is CC BY 4.0 and asks for attribution; matrices are cited by their versioned IDs above.
@@ -41,6 +57,7 @@ Coordinates are GRCh38 / hg38. UCSC tables keep UCSC's 0-based, half-open `chrom
 - cBioPortal data are ODbL-1.0, except where a study's own metadata adds terms. Both studies are TCGA, Cell 2018.
 - GTEx's licence, on its portal, prescribes an attribution statement wherever GTEx results are shown; take the current wording from the portal.
 - Europe PMC abstracts (used only to verify the papers in `06_sox2_literature.md`) keep their publishers' copyright.
+- UniBind data are free to use with citation of the UniBind papers; GEO data keep the terms of NCBI's notice above and of each submitter.
 
 ## Not fetched
 

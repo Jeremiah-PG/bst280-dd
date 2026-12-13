@@ -449,9 +449,11 @@ New analysis added for the slides:
   29 of 39 inside ENCODE cCREs and 34 of 39 in conserved elements, one of them 476 bp upstream of the TSS.
   That agrees with Watanabe 2014, where SOX2 ChIP enrichment at the SOX2 locus fell after TP63 knockdown in
   KYSE70. The promoter window carries 236 sites from 69 factors, including TP63, KLF5, GRHL2 and ELF3.
-  **None of the 10 predicted regulators has a UniBind site anywhere in the window**, and our JASPAR motif
-  hits overlap a real binding site only 5% of the time against a 9.1% background, so they are if anything
-  depleted. Section 18's caveat about the regulator list is therefore stronger than it first looked.
+  **UniBind has no ChIP-seq for 9 of the 10 predicted regulators.** It holds only factors with a JASPAR
+  matrix, so that silence is mostly absence of data, not absence of binding (this section first worded it as
+  "none of the 10 binds here", which overstated it; corrected in section 20). IRF1, the one it does hold
+  (9 human datasets, none from lung), has no site in the window. Our JASPAR motif hits overlap a real binding
+  site of any factor only 4.8% of the time against a 9.1% background.
 - Note on the UniBind call: `unibind_tfbs_in_region` returns sites in position order, so a `max_sites` below
   the region's total silently truncates the far end of the window. The first run with `max_sites = 2000`
   made the promoter look empty. Always check `truncated` in the result.
@@ -462,3 +464,36 @@ and `BST280 motifs UNVALIDATED` (ZNF182, ZNF879, shown dense because ~85% of the
 UCSC answers automated requests with a Cloudflare human check, which this session does not click, so the
 browser screenshots still need a person to tick the box once; the same two views are drawn from the same
 data in `figures/06_sox2_locus_50kb.png` and `06_sox2_locus_promoter.png`.
+
+## 20. Can the predicted regulators be checked with public binding data? (13 Dec)
+
+Asked because UCSC's JASPAR track lacks most of the 10 PANDA-predicted regulators: can they be searched by
+hand in NCBI's data instead? Everything below is in `results/06_sox2_regulator_evidence.csv` (one row per
+regulator), with provenance in `results/06_sox2_external/SOURCES.md`.
+
+- **Motifs.** UCSC's default JASPAR subtrack is now JASPAR 2026, and it holds only IRF1, FOXD2 and ZNF418, the
+  same 3 as JASPAR 2024 CORE. Our scan added ZNF182 and ZNF879 from the UNVALIDATED collection. The other 5
+  (ZNF22, ZNF613, ZKSCAN2, HMG20B, ARID5B) have no JASPAR matrix in any release. NCBI holds no motif database.
+- **Binding data.** UniBind: IRF1 only. NCBI GEO, searching sample titles for each factor with ChIP, ChIP-exo or
+  CUT&RUN: IRF1 27 samples, ZNF22 7 (GSE76494 ChIP-seq in HEK293, hg19; GSE249245 CUT&RUN in HEK293T, hg38),
+  ZNF418 1 (GSE76494), all others none. FOXD2's 7 title hits are H3K4me1 ChIP in FOXD2-perturbed HCT116 cells.
+- **Peaks at SOX2** (`scripts/06c_regulator_chip_at_sox2.py`, which reproduces `geo_peaks_at_sox2.csv` from the
+  downloaded GEO files). ZNF22 CUT&RUN: no peak within 1.4 Mb of SOX2. ZNF22 ChIP-seq: 0 to 2 peaks in the
+  gene ±50 kb window per replicate against 0.2 to 2.2 expected, except replicate 3 (167,418 peaks, 4.2% of the
+  genome); the replicates agree on only 1.6 to 4.7% of their peaks genome-wide, and the two window positions
+  that recur sit on (T)n simple repeats. ZNF418: 2 peaks in the window (+30.6 kb; +49.0 kb on an AluJ) against
+  0.48 expected, no promoter peak, and none on any of its 21 motif hits. No regulator has a promoter peak.
+- **Literature.** PubMed, `<TF>[tiab] AND SOX2[tiab]`: 0 papers for 8 of the 10 (ZNF879 is in no PubMed record);
+  3 each for FOXD2 and IRF1, all incidental, none in lung (`06_sox2_literature.md`).
+- **Verdict.** 3 of the 10 have been profiled, in kidney, blood or endothelial cells, and none binds at SOX2;
+  7 cannot be tested with public data. None has been profiled in lung or in a squamous line.
+- **Caveats.** A title search can miss samples named otherwise; ENCODE's own portal and ChIP-Atlas (which
+  reprocesses all public ChIP-seq in NCBI's SRA) were not searched from here. HEK293 binding says little about
+  squamous lung.
+- **Correction.** The slide-2 label and section 19 first said that none of the 10 binds at the locus. Only 3
+  were ever testable, so the label now reads "none confirmed by ChIP-seq" and the notes give the breakdown.
+
+The UCSC custom-track file also gained two tracks (section 9 of 06): SOX2's own UniBind sites and those of its
+squamous partners TP63, KLF5, GRHL2 and ELF3, and two `browser` lines that switch on ENCODE cCREs and
+RepeatMasker. It is written to be uploaded by hand under My Data > Custom Tracks as well as through the links.
+

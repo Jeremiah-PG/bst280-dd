@@ -79,6 +79,22 @@ promoter, cannot restore HHAT and GLI1 expression, and cannot restore clonal exp
 A note on where this came from: the records and abstracts here were retrieved from PubMed, and Watanabe
 2014 and Justilien 2014 were read in full through their PubMed Central copies.
 
+## 2c. Searched for, and not found: the predicted regulators with SOX2
+
+Each of the 10 PANDA-predicted regulators was searched in PubMed together with SOX2, as `<TF>[tiab] AND SOX2[tiab]`
+(13 Dec 2026). No paper pairs SOX2 with ZNF22, ZNF613, ZKSCAN2, ZNF182, HMG20B (or its alias BRAF35), ZNF418 or
+ARID5B, and ZNF879 appears in no PubMed record at all. The six papers that mention SOX2 with FOXD2 or IRF1 are
+incidental: none shows either factor regulating SOX2, and none is about lung. Records retrieved from PubMed.
+
+| Factor | Paper | PMID | Why it matched |
+|---|---|---|---|
+| FOXD2 | Zhang C et al., *FEBS J* 2025;292(4):851–63, [doi](https://doi.org/10.1111/febs.17369) | [39704783](https://pubmed.ncbi.nlm.nih.gov/39704783/) | mouse palate: Sox2 and Foxd2 both fall when Isl1 is deleted |
+| FOXD2 | Jiang M et al., *Int J Oncol* 2019;54(3):1043–52, [doi](https://doi.org/10.3892/ijo.2019.4671) | [30628646](https://pubmed.ncbi.nlm.nih.gov/30628646/) | about the lncRNA FOXD2-AS1, not FOXD2; SOX2 as a breast-cancer stemness marker |
+| FOXD2 | Wang Y et al., *J Cell Mol Med* 2022;26(9):2620–32, [doi](https://doi.org/10.1111/jcmm.17268) | [35419917](https://pubmed.ncbi.nlm.nih.gov/35419917/) | about FOXD2-AS1 in glioma stem cells; SOX2 as a marker |
+| IRF1 | Juszczak GR, Stankiewicz AM, *Prog Neuropsychopharmacol Biol Psychiatry* 2018;82:136–68, [doi](https://doi.org/10.1016/j.pnpbp.2017.11.020) | [29180230](https://pubmed.ncbi.nlm.nih.gov/29180230/) | review listing both among glucocorticoid-regulated genes in brain |
+| IRF1 | Chaudhary JK et al., *Mol Biol Rep* 2024;51(1):97, [doi](https://doi.org/10.1007/s11033-023-09025-9) | [38194130](https://pubmed.ncbi.nlm.nih.gov/38194130/) | mouse mesenchymal stem cells express both |
+| IRF1 | Wang G et al., *J Biol Chem* 2019;294(50):18969–79, [doi](https://doi.org/10.1074/jbc.RA119.009783) | [31615841](https://pubmed.ncbi.nlm.nih.gov/31615841/) | the closest: cytoplasmic dsRNA induces OCT3/4 in human fibroblasts in an IRF1-dependent way; SOX2 rises too, but its IRF1 dependence is not shown |
+
 ## 3. How this bears on the project's own results
 
 - Papers 1–4 say the LUSC side of our data is the expected one: SOX2 rises 38-fold in LUSC and 3.8-fold in LUAD
@@ -95,6 +111,9 @@ A note on where this came from: the records and abstracts here were retrieved fr
   window, 23 of them from squamous lines including KYSE70 and TT, and TP63 itself binds the SOX2 promoter
   in keratinocytes. SOX2 occupies its own locus, so the amplified gene also sits inside the squamous
   regulatory circuit rather than only being carried by the amplicon.
+- No paper supports any of the 10 PANDA-predicted regulators as a regulator of SOX2 (section 2c), and public
+  binding data test only 3 of them, none in lung (`06_sox2_regulator_evidence.csv`). The regulator list is
+  this project's network prediction, not a literature-backed one.
 - Papers 12 and 13 concern the immune microenvironment. Our targets analysis puts SOX2's lost targets in the
   immune-themed modules (LUAD magenta 4.4-fold, LUSC yellow 1.9-fold, both FDR < 0.05), which is consistent with
   those papers in direction but is a correlation in bulk expression, not evidence of the mechanism they describe.
