@@ -51,6 +51,7 @@ es <- do.call(rbind, lapply(levels(grp), function(g) { v <- ex$y[ex$group == g]
   data.frame(group = g, n = length(v), median = median(v), q1 = unname(quantile(v, .25)), q3 = unname(quantile(v, .75)), mean = mean(v),
              pct_tpm_above_1 = 100 * mean(v > 1)) }))                                # values are log2(TPM + 1): > 1 means TPM > 1
 fwrite(merge(es, data.frame(group = c("LUAD", "LUSC"), sx), all.x = TRUE), file.path(ores, "06_sox2_expression_summary.csv"))
+fwrite(ex, file.path(ores, "06_sox2_expression_per_sample.csv"))                        # one row per sample, for 07
 print(es, digits = 3); print(sx, digits = 3)
 S$expr <- list(es = es, sx = sx)
 lab_n <- setNames(sprintf("%s\n(n = %d)", c("GTEx lung", "LUAD", "LUSC"), es$n), levels(grp))
@@ -455,11 +456,13 @@ bed_win <- data.table(chrom = P$chr, chromStart = c(P$prom_win[1], P$enh_win[1])
 ucsc_file <- file.path(ores, "06_sox2_ucsc_custom_tracks.txt")
 con <- file(ucsc_file, "w")
 writeLines(sprintf("browser position %s:%d-%d", P$chr, P$enh_win[1], P$enh_win[2]), con)
-w_trk <- function(name, desc, bed) { writeLines(sprintf('track name="%s" description="%s" visibility=pack itemRgb="On"', name, desc), con)
+w_trk <- function(name, desc, bed, vis = "pack") { writeLines(sprintf('track name="%s" description="%s" visibility=%s itemRgb="On"', name, desc, vis), con)
   write.table(bed, con, sep = "\t", quote = FALSE, row.names = FALSE, col.names = FALSE) }
 w_trk("BST280 LUSC vs GTEx", "BST280 SOX2 deep dive: LUSC vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)", bed_lfc("LUSC"))
 w_trk("BST280 LUAD vs GTEx", "BST280 SOX2 deep dive: LUAD vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)", bed_lfc("LUAD"))
-w_trk("BST280 regulator motifs", "BST280 SOX2 deep dive: JASPAR 2024 hits (p<5e-5) of the predicted SOX2 regulators", bed_hits)
+core_ids <- jm$matrix_id[jm$collection %in% "CORE"]
+w_trk("BST280 motifs CORE", "BST280 SOX2 deep dive: JASPAR 2024 CORE hits (p<5e-5) of predicted regulators IRF1, FOXD2, ZNF418", bed_hits[sub(".*_", "", name) %in% core_ids])
+w_trk("BST280 motifs UNVALIDATED", "BST280 SOX2 deep dive: JASPAR UNVALIDATED hits (p<5e-5) of ZNF182, ZNF879; about 85% fall in repeats", bed_hits[!sub(".*_", "", name) %in% core_ids], "dense")
 w_trk("BST280 windows", "BST280 SOX2 deep dive: promoter (-1 kb/+500 bp) and gene +-50 kb windows", bed_win)
 close(con); cat("UCSC custom track file:", ucsc_file, length(readLines(ucsc_file)), "lines\n")
 
