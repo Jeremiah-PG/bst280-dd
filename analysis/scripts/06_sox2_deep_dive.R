@@ -456,14 +456,14 @@ bed_win <- data.table(chrom = P$chr, chromStart = c(P$prom_win[1], P$enh_win[1])
 ucsc_file <- file.path(ores, "06_sox2_ucsc_custom_tracks.txt")
 con <- file(ucsc_file, "w")
 writeLines(sprintf("browser position %s:%d-%d", P$chr, P$enh_win[1], P$enh_win[2]), con)
-writeLines(c("browser pack encodeCcreCombined", "browser dense rmsk"), con)   # two native hg38 tracks, names checked against UCSC's track list
+writeLines("browser pack encodeCcreCombined", con)   # two native hg38 tracks, names checked against UCSC's track list
 w_trk <- function(name, desc, bed, vis = "pack") { writeLines(sprintf('track name="%s" description="%s" visibility=%s itemRgb="On"', name, desc, vis), con)
   write.table(bed, con, sep = "\t", quote = FALSE, row.names = FALSE, col.names = FALSE) }
 w_trk("BST280 LUSC vs GTEx", "BST280 SOX2 deep dive: LUSC vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)", bed_lfc("LUSC"))
 w_trk("BST280 LUAD vs GTEx", "BST280 SOX2 deep dive: LUAD vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)", bed_lfc("LUAD"))
 core_ids <- jm$matrix_id[jm$collection %in% "CORE"]
 w_trk("BST280 motifs CORE", "BST280 SOX2 deep dive: JASPAR 2024 CORE hits (p<5e-5) of predicted regulators IRF1, FOXD2, ZNF418", bed_hits[sub(".*_", "", name) %in% core_ids])
-w_trk("BST280 motifs UNVALIDATED", "BST280 SOX2 deep dive: JASPAR UNVALIDATED hits (p<5e-5) of ZNF182, ZNF879; about 85% fall in repeats", bed_hits[!sub(".*_", "", name) %in% core_ids], "dense")
+w_trk("BST280 motifs UNVALIDATED", "BST280 SOX2 deep dive: JASPAR UNVALIDATED hits (p<5e-5) of ZNF182, ZNF879; about 85% fall in repeats", bed_hits[!sub(".*_", "", name) %in% core_ids], "hide")
 ## UniBind Robust ChIP-seq sites (committed in 06_sox2_external): SOX2 on its own locus, and its squamous partners
 ub_dir  <- file.path(base, "analysis/results/06_sox2_external"); sq_re <- "hnsc|kyse|^tt$"
 ub_self <- fread(file.path(ub_dir, "unibind_SOX2_selfbinding_sites.csv"))
