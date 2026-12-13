@@ -125,10 +125,11 @@ g2 <- base_trk(ggplot(ub) + pb +
   lft("SOX2 binds its own locus: 39 ChIP-seq sites, 23 of them in squamous lines (orange)")
 hb <- hits[, .(n = .N), by = .(bin = floor((start - P$win[1]) / 2500))]
 g3 <- ggplot(hb) + pb + geom_col(aes(kb(P$win[1] + bin * 2500 + 1250), n), width = 2.5, fill = "grey55") +
-  coord_cartesian(xlim = xw, expand = FALSE) + scale_y_continuous(breaks = c(0, 30), limits = c(0, 56)) +
+  coord_cartesian(xlim = xw, expand = FALSE) +
+  scale_y_continuous(breaks = c(0, 40), limits = c(0, max(hb$n) * 1.75)) +
   theme(plot.margin = margin(2, 6, 2, 6), axis.title.y = element_blank()) +
   labs(x = "distance from the SOX2 TSS (kb)          yellow band = promoter") +
-  annotate("text", x = xw[1] + 1, y = 54, hjust = 0, vjust = 1, size = S18 / .pt, fontface = "bold",
+  annotate("text", x = xw[1] + 1, y = max(hb$n) * 1.70, hjust = 0, vjust = 1, size = S18 / .pt, fontface = "bold",
            label = "our predicted-regulator motif hits per 2.5 kb: none of the 10 binds here")
 p2a <- wrap_elements(full = (g1 / g2 / g3) + plot_layout(heights = c(1, 1, 1.4)))
 

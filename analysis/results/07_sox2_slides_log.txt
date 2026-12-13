@@ -1,9 +1,6 @@
-07 started 2026-12-13 04:05:28 
+07 started 2026-12-13 04:09:31 
 figure: 07_slide1_sox2_what_and_why.png 13.33 x 7.5 in
 figure: 07_slide2_sox2_where_it_acts.png 13.33 x 7.5 in
-Warning message:
-Removed 3 rows containing missing values or values outside the scale range
-(`geom_col()`). 
 $ub_sites
 [1] 39
 
@@ -25,4 +22,4 @@ $prom_factors
 $prom_sites
 [1] 236
 
-07 finished 2026-12-13 04:05:32 
+07 finished 2026-12-13 04:09:35 
