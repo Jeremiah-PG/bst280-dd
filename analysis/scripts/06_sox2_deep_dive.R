@@ -446,7 +446,7 @@ S$public <- list(cbio = cbs, cn = cn, rho = rho, gtex_lung = gts[tissue == "Lung
 ## ---- 9. UCSC custom tracks (loaded from this repo's raw GitHub URL, or uploaded by hand under My Data > Custom Tracks) ---
 rgb_of <- function(h) apply(col2rgb(h), 2, paste, collapse = ",")
 bed_lfc <- function(s) { x <- eg; v <- x[[paste0("log2FC_", s)]]; de <- x[[paste0("DE_", s)]]
-  data.table(chrom = P$chr, chromStart = x$start - 1L, chromEnd = x$end, name = ifelse(is.na(v), paste0(x$label, " n.t."), sprintf("%s %+.2f", x$label, v)),
+  data.table(chrom = P$chr, chromStart = x$start - 1L, chromEnd = x$end, name = ifelse(is.na(v), paste0(x$label, "_n.t."), sprintf("%s_%+.2f", x$label, v)),
              score = ifelse(is.na(v), 0L, pmin(1000L, as.integer(round(abs(v) * 200)))), strand = ifelse(x$strand == 1, "+", "-"), thickStart = x$start - 1L, thickEnd = x$end,
              itemRgb = ifelse(is.na(v), "200,200,200", ifelse(de == "up", "213,94,0", ifelse(de == "down", "0,114,178", "140,140,140")))) }
 bed_hits <- hits[, .(chrom = P$chr, chromStart = start - 1L, chromEnd = end, name = paste0(tf, "_", matrix_id), score = pmin(1000L, as.integer(round(score * 40))), strand,
