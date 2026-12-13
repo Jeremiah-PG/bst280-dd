@@ -425,3 +425,40 @@ motif_summary, motif_vs_ucsc_jaspar2024, literature.md, ucsc_custom_tracks.txt, 
 and `figures/06_sox2_*.png` (8 figures). The script also writes `results/06_sox2_summary_numbers.rds`, every
 number of the section as one R object; it is gitignored because `*.rds` is LFS-tracked and it duplicates
 summary.md and the CSVs. Re-run the script to get it back.
+
+## 19. SOX2 slides and the live-browser check (proposal section IV, presentation)
+
+Two slide figures, `scripts/07_sox2_slides.R`, sized 13.33 x 7.5 in for a 16:9 slide with the smallest text
+at 18 pt. The script reads only 06's outputs and the committed public data, so it re-runs offline.
+Speaker notes, bullets and the numbers behind them: `results/07_sox2_slide_notes.md`.
+(The script also writes `results/07_slide_numbers.rds`; like 06's, it is gitignored because `*.rds` is
+LFS-tracked here and this workspace cannot reach GitHub's LFS storage. Re-run the script to get it back.)
+
+- `figures/07_slide1_sox2_what_and_why.png` — expression in the three groups; SOX2 mRNA against its TCGA
+  copy-number call; and a hand-drawn mechanism schematic (minor-groove binding and bending, the OCT4 to p63
+  partner switch, PKC-iota phosphorylation at T118 driving HHAT/Hedgehog and ETV4). The schematic is from
+  the literature, not from this project's data, and its sources are in the figure's Methods comment.
+- `figures/07_slide2_sox2_where_it_acts.png` — the locus with ENCODE cCREs, SOX2's own UniBind ChIP-seq
+  sites and our motif hits; the regulator sign flip; the targets against the DE calls.
+
+New analysis added for the slides:
+
+- **UniBind ChIP-seq in the window** (`results/06_sox2_external/unibind_robust_gene+-50kb.csv`, 4,360 sites,
+  170 factors, 1,254 datasets; and `unibind_SOX2_selfbinding_sites.csv`). Two results matter.
+  **SOX2 binds its own locus**: 39 distinct sites, 23 from squamous carcinoma lines (HNSCC, KYSE70, TT),
+  29 of 39 inside ENCODE cCREs and 34 of 39 in conserved elements, one of them 476 bp upstream of the TSS.
+  That agrees with Watanabe 2014, where SOX2 ChIP enrichment at the SOX2 locus fell after TP63 knockdown in
+  KYSE70. The promoter window carries 236 sites from 69 factors, including TP63, KLF5, GRHL2 and ELF3.
+  **None of the 10 predicted regulators has a UniBind site anywhere in the window**, and our JASPAR motif
+  hits overlap a real binding site only 5% of the time against a 9.1% background, so they are if anything
+  depleted. Section 18's caveat about the regulator list is therefore stronger than it first looked.
+- Note on the UniBind call: `unibind_tfbs_in_region` returns sites in position order, so a `max_sites` below
+  the region's total silently truncates the far end of the window. The first run with `max_sites = 2000`
+  made the promoter look empty. Always check `truncated` in the result.
+
+Live UCSC: the custom-track file is served from this branch's raw GitHub URL and the three view links are in
+`results/06_sox2_ucsc_links.md`. The motif track is now split into `BST280 motifs CORE` (IRF1, FOXD2, ZNF418)
+and `BST280 motifs UNVALIDATED` (ZNF182, ZNF879, shown dense because ~85% of their hits fall in repeats).
+UCSC answers automated requests with a Cloudflare human check, which this session does not click, so the
+browser screenshots still need a person to tick the box once; the same two views are drawn from the same
+data in `figures/06_sox2_locus_50kb.png` and `06_sox2_locus_promoter.png`.

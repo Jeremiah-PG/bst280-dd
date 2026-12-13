@@ -24,7 +24,7 @@ intron**, so its promoter is one small window rather than several alternative fi
 contact is the HMG box, the region this project's data say nothing about, since no cohort here carries a recurrent
 coding change in it.
 
-## 2. Papers (13)
+## 2. Papers: the cancer genetics (13)
 
 Ordered by what they establish. Every claim is this folder's paraphrase of the paper's own abstract or result.
 
@@ -33,7 +33,7 @@ Ordered by what they establish. Every claim is this folder's paraphrase of the p
 | 1 | Bass AJ et al., *Nat Genet* 2009;41(11):1238–42 | [19801978](https://pubmed.ncbi.nlm.nih.gov/19801978/) | The amplification peak at 3q26.33 in lung and oesophageal squamous carcinoma contains SOX2. Knocking SOX2 down stops lung and oesophageal lines from growing and from growing without anchorage; forcing it into immortalised tracheobronchial cells transforms them when FOXE1 or FGFR2 is raised alongside. The authors call SOX2 a lineage-survival oncogene. |
 | 2 | Hussenet T et al., *PLoS One* 2010;5(1):e8960 | [20126410](https://pubmed.ncbi.nlm.nih.gov/20126410/) | Array CGH over 136 lung squamous tumours puts recurrent 3q26.3 amplification in a fifth of them, inside a 2 Mb core that holds SOX2. Nuclear SOX2 staining is common. Raising SOX2 in non-tumorigenic bronchial epithelial cells makes them tumorigenic in mice. |
 | 3 | McCaughan F et al., *Am J Respir Crit Care Med* 2010;182(1):83–91 | [20299530](https://pubmed.ncbi.nlm.nih.gov/20299530/) | Molecular copy-number counting across 19 preinvasive bronchial biopsies: every high-grade lesion carries 3q amplification and no low-grade one does. In three patients followed over time, SOX2 copy number climbed as the lesion progressed. The minimal amplified region holds 17 genes, SOX2 and PIK3CA among them. |
-| 4 | Cancer Genome Atlas Research Network, *Nature* 2012;489(7417):519–25 | [22960745](https://pubmed.ncbi.nlm.nih.gov/22960745/) | The reference LUSC genome paper: 178 tumours, TP53 mutated in nearly all, and squamous differentiation genes altered in 44%, the class SOX2 amplification belongs to. It is the cohort this project's TCGA LUSC samples come from. |
+| 4 | Cancer Genome Atlas Research Network, *Nature* 2012;489(7417):519–25 (Crossref lists an erratum for this record) | [22960745](https://pubmed.ncbi.nlm.nih.gov/22960745/) | The reference LUSC genome paper: 178 tumours, TP53 mutated in nearly all, and squamous differentiation genes altered in 44%, the class SOX2 amplification belongs to. It is the cohort this project's TCGA LUSC samples come from. |
 | 5 | Wilbertz T et al., *Mod Pathol* 2011;24(7):944–53 | [21460799](https://pubmed.ncbi.nlm.nih.gov/21460799/) | FISH and immunohistochemistry over 891 samples in two population cohorts. High-level SOX2 amplification occurs in 8% of squamous carcinomas and in none of the adenocarcinomas. Within squamous tumours, higher SOX2 went with lower grade, smaller size and less metastasis, and with longer overall survival. |
 | 6 | Sholl LM et al., *Am J Surg Pathol* 2010;34(8):1193–8 | [20631605](https://pubmed.ncbi.nlm.nih.gov/20631605/) | The opposite sign in adenocarcinoma: among 104 stage I LUAD, half stained for Sox2, and those patients progressed sooner (49% vs 82% free at 5 years) and lived less long (54% vs 79%). So the prognostic direction of SOX2 depends on the subtype. |
 | 7 | Justilien V et al., *Cancer Cell* 2014;25(2):139–51 | [24525231](https://pubmed.ncbi.nlm.nih.gov/24525231/) | PRKCI and SOX2, co-amplified on 3q26, work together: PKCι phosphorylates SOX2 and brings it to the HHAT promoter, which turns on Hedgehog ligand production and keeps a stem-like state. Primary LUSC tumours over-express all three. |
@@ -43,6 +43,41 @@ Ordered by what they establish. Every claim is this folder's paraphrase of the p
 | 11 | Kim BR et al., *PLoS Biol* 2016;14(11):e1002581 | [27880766](https://pubmed.ncbi.nlm.nih.gov/27880766/) | In primary human tracheobronchial basal cells, SOX2 and smoking-activated PI3K together start the squamous injury response, with SOX9 repressed. Because copy-number gains of SOX2 and PIK3CA at 3q26-28 co-occur in dysplasia and appear in the great majority of LUSC, the authors argue that the gains lock cells in that state instead of letting them return to mucociliary differentiation. |
 | 12 | Mollaoglu G et al., *Immunity* 2018;49(4):764–779.e9 | [30332632](https://pubmed.ncbi.nlm.nih.gov/30332632/) | Sox2 over-expression with Lkb1 loss reproduces the gene expression and the immune infiltrate of human squamous NSCLC, neutrophils included, with NKX2-1 down. Mis-expressing Sox2 in Kras adenocarcinomas recruits neutrophils through CXCL5, and NKX2-1 holds back the adeno-to-squamous switch that SOX2 drives. |
 | 13 | Torres-Mejia E et al., *Cancer Immunol Res* 2025;13(4):496–516 | [39745382](https://pubmed.ncbi.nlm.nih.gov/39745382/) | Tumour-intrinsic SOX2 keeps cytotoxic T cells out of the tumour core and makes checkpoint blockade fail. The route runs through CCL2 and the regulatory T cells it recruits; depleting those restores CD8 infiltration and, with checkpoint blockade, slows growth. |
+
+## 2b. Mechanism of action: how the protein works
+
+Four further papers, verified the same way, cover the molecular mechanism rather than the cancer genetics.
+They are what the slide schematic is drawn from.
+
+| # | Paper | PMID | What it shows |
+|---|---|---|---|
+| 14 | Reményi A et al., *Genes Dev* 2003;17(16):2048–59 | [12923055](https://pubmed.ncbi.nlm.nih.gov/12923055/) | The crystal structure of a POU/HMG/DNA ternary complex. Oct4 and Sox2 dimerise on DNA in more than one arrangement, and which one forms is set by the enhancer sequence rather than by the proteins alone, so the same pair can be wired differently at different targets |
+| 15 | Soufi A et al., *Cell* 2015;161(3):555–68 | [25892221](https://pubmed.ncbi.nlm.nih.gov/25892221/) | Why SOX2 can open silent chromatin. Oct4, Sox2 and Klf4 bind nucleosomes in vitro and prefer silent, nucleosome-rich sites in vivo; pioneer activity comes down to whether the DNA-binding domain can read a partial motif on the nucleosome surface |
+| 16 | Liu Z, Kraus WL, *Mol Cell* 2017;65(4):589–603 | [28212747](https://pubmed.ncbi.nlm.nih.gov/28212747/) | PARP-1 lets Sox2 reach loci it otherwise cannot, stabilising its binding at suboptimal nucleosomal sites. The effect does not need PARP-1's enzymatic activity, so Sox2's pioneer activity is partly conditional on another nucleosome-binding protein |
+| 17 | Moosa MM et al., *Int J Mol Sci* 2018;19(12):3865 | [30518054](https://pubmed.ncbi.nlm.nih.gov/30518054/) | Single-molecule FRET on the Sox2 HMG box: Sox2 alone reshapes DNA through a sequence of bend states, and the state depends on how much Sox2 is present, so its regulatory output can vary with dosage and not only with which partner it recruits |
+
+Put together with Watanabe and Justilien above, the mechanism reads as three steps.
+
+**It binds the minor groove and bends the helix.** The HMG box (aa 40–110, IPR009071) is the DNA-contacting
+part; SOX-family HMG boxes enter the minor groove and bend DNA by roughly 70°, which makes SOX2 an
+architectural factor as much as a recruiter. Moosa 2018 adds that the bend is not a single fixed state and
+that SOX2 dosage shifts it.
+
+**It switches partner between tissues.** In stem cells the partner is OCT4, and the structure of that
+complex shows the DNA sequence choosing the arrangement (Reményi 2003). In squamous carcinoma the partner
+is p63: ChIP-seq in KYSE70, TT and HCC95 gave 2,426 high-confidence SOX2–p63 co-occupied regions, with the
+p63 motif about 25 bp from the SOX2 motif, while OCT4 protein was undetectable and the OCT4 motif was not
+enriched at SCC SOX2 sites (Watanabe 2014). The same protein therefore reads a different target set.
+
+**It is switched on by a co-amplified kinase, and it drives a stem-like programme.** PKCι (PRKCI), itself
+on 3q26, phosphorylates SOX2 at T118; the non-phosphorylatable T118A mutant cannot occupy the HHAT
+promoter, cannot restore HHAT and GLI1 expression, and cannot restore clonal expansion or soft-agar growth
+(Justilien 2014). T118 lies just past the HMG box, at the start of the SOX transcription-factor region
+(aa 110–200, IPR022097). SOX2 and p63 jointly drive ETV4, which SOX2-amplified SCC cells need to survive
+(Watanabe 2014).
+
+A note on where this came from: the records and abstracts here were retrieved from PubMed, and Watanabe
+2014 and Justilien 2014 were read in full through their PubMed Central copies.
 
 ## 3. How this bears on the project's own results
 
@@ -55,6 +90,11 @@ Ordered by what they establish. Every claim is this folder's paraphrase of the p
   top-5% SOX2 target in our PANDA comparison, which is worth stating plainly rather than glossing over.
 - Papers 5 and 6 disagree on prognosis between the subtypes. We ran no clinical analysis, so this deep dive takes
   no position; the Human Protein Atlas record calls SOX2 unprognostic in both TCGA LUAD and LUSC.
+- Watanabe's observation that SOX2 ChIP enrichment at the *SOX2* locus itself falls after TP63 knockdown
+  in KYSE70 is borne out at our locus: UniBind lists 39 distinct SOX2 ChIP-seq sites in the gene ±50 kb
+  window, 23 of them from squamous lines including KYSE70 and TT, and TP63 itself binds the SOX2 promoter
+  in keratinocytes. SOX2 occupies its own locus, so the amplified gene also sits inside the squamous
+  regulatory circuit rather than only being carried by the amplicon.
 - Papers 12 and 13 concern the immune microenvironment. Our targets analysis puts SOX2's lost targets in the
   immune-themed modules (LUAD magenta 4.4-fold, LUSC yellow 1.9-fold, both FDR < 0.05), which is consistent with
   those papers in direction but is a correlation in bulk expression, not evidence of the mechanism they describe.
