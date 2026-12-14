@@ -497,3 +497,18 @@ The UCSC custom-track file also gained two tracks (section 9 of 06): SOX2's own 
 squamous partners TP63, KLF5, GRHL2 and ELF3, and two `browser` lines that switch on ENCODE cCREs and
 RepeatMasker. It is written to be uploaded by hand under My Data > Custom Tracks as well as through the links.
 
+
+## 21. Pan-cancer SOX2 amplification figure
+
+`scripts/09_sox2_amplification_plot.py` turns `results/06_sox2_external/cbioportal_SOX2_amplification_by_cancer_type.csv`
+into `figures/06_sox2_amplification_pancancer.png`, a backup slide for the deep dive. Horizontal bars for the top
+20 of the 25 TCGA PanCancer Atlas 2018 cohorts that carry a CNA profile, ranked by the share of profiled samples
+with a GISTIC amplification call; the solid segment is amplification, the pale one gain-or-amplification. Lung
+squamous is the focal colour, the other squamous cohorts (head and neck, cervical) share its hue, lung
+adenocarcinoma is blue and the rest are grey. The 5 cohorts left out (DLBC, KICH, LAML, MESO, PCPG) are all at
+0.0% amplified. Sized 13.33 x 7.5 in with 18 pt as the smallest text, so it drops straight onto a 16:9 slide.
+
+Two things the figure does not say, which belong in the talk rather than on the slide: the TCGA oesophageal
+cohort mixes adenocarcinoma and squamous histologies, so its third place is not a clean squamous signal; and
+ovarian serous sits second at 18.4% without being squamous at all, which is why the slide title claims only
+that lung squamous is highest and not that amplification is squamous-specific.
