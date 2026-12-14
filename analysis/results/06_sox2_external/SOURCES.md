@@ -47,6 +47,15 @@ for IRF1, FOXD2 and ZNF418 only, the same 3 as JASPAR 2024 CORE, so JASPAR 2026 
 PubMed was searched as `<TF>[tiab] AND SOX2[tiab]` for each regulator (counts in the evidence table).
 NCBI's data come with its [disclaimer and copyright notice](https://www.ncbi.nlm.nih.gov/home/about/policies/).
 
+## SOX2 amplification across cancer types (14 Dec 2026)
+
+`cbioportal_SOX2_amplification_by_cancer_type.csv` — SOX2 GISTIC calls for all 25 TCGA PanCancer Atlas
+(2018) studies that carry a copy-number profile, as share of profiled samples. LUSC reproduces the
+39.8% of `cbioportal_SOX2_summary.csv`, which is the check the script asserts before writing.
+Counts come from cBioPortal's `alteration_counts` (keys `amplification`, `gain`, `diploid`,
+`shallow_deletion`, `deep_deletion`); `pct_gain_or_amp` adds gain to amplification.
+Background for the talk only: no number here enters the deep-dive results.
+
 ## Attribution and terms
 
 - JASPAR is CC BY 4.0 and asks for attribution; matrices are cited by their versioned IDs above.
