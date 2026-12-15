@@ -25,9 +25,11 @@ Skip if short on time: the gene is single-exon and sits inside an intron of the 
 
 ### Panel a — expression (say all four numbers)
 
-- Normal lung barely uses it: **median 0.42 TPM, only 27% of samples above 1 TPM** (n = 564).
-- LUAD: **median 1.99, 71% above 1 TPM** (n = 515) → **log2FC 1.93, a 3.8-fold rise, FDR 4.7e-60**.
-- LUSC: **median 4.80, 95% above 1 TPM** (n = 498) → **log2FC 5.26, a 38-fold rise, FDR < 1e-300**.
+- Normal lung barely uses it: **median 0.34 TPM, only 27% of samples above 1 TPM** (n = 564).
+- LUAD: **median 3.0 TPM, 71% above 1 TPM** (n = 515) → **log2FC 1.93, a 3.8-fold rise, FDR 4.7e-60**.
+- LUSC: **median 26.9 TPM, 95% above 1 TPM** (n = 498) → **log2FC 5.26, a 38-fold rise, FDR < 1e-300**.
+- *Units:* the violin plot's axis is log2(TPM + 1), and on that axis the three medians read
+  0.42, 1.99 and 4.80. Those are not TPM; quote TPM as above, or say "on the log scale".
 - Context: **21st largest fold change of the 1,614 genes up in LUSC**.
 
 > Both tumours turn SOX2 on, so the subtype story is not *whether* but *how much*, and *why*.

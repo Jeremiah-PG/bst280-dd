@@ -3,9 +3,9 @@
 Generated 2026-12-13 from this repo's data (01-05) and the public data in 06_sox2_external/ (see SOURCES.md there).
 
 ## Expression (log2(TPM + 1), recount3)
-- GTEx: n = 564, median 0.42, IQR 0.15-1.05, 27% of samples with TPM > 1
-- LUAD: n = 515, median 1.99, IQR 0.82-3.06, 71% of samples with TPM > 1
-- LUSC: n = 498, median 4.80, IQR 3.47-5.51, 95% of samples with TPM > 1
+- GTEx: n = 564, median 0.42 log2(TPM+1) = 0.34 TPM, IQR 0.15-1.05, 27% of samples with TPM > 1
+- LUAD: n = 515, median 1.99 log2(TPM+1) = 2.98 TPM, IQR 0.82-3.06, 71% of samples with TPM > 1
+- LUSC: n = 498, median 4.80 log2(TPM+1) = 26.9 TPM, IQR 3.47-5.51, 95% of samples with TPM > 1
 - LUAD vs GTEx: log2FC 1.93 (3.8-fold), FDR 4.7e-60; rank 187 by log2FC among 1013 up-regulated genes
 - LUSC vs GTEx: log2FC 5.26 (38.3-fold), FDR < 1e-300; rank 21 by log2FC among 1614 up-regulated genes
 
