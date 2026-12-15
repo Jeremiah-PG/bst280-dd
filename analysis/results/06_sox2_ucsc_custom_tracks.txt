@@ -1,5 +1,9 @@
 browser position chr3:181661925-181764436
-browser pack encodeCcreCombined
+browser hide all
+browser pack knownGene
+browser dense encodeCcreCombined
+browser full wgEncodeRegMarkH3k27ac
+browser dense phyloP100way
 track name="BST280 LUSC vs GTEx" description="BST280 SOX2 deep dive: LUSC vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)" visibility=pack itemRgb="On"
 chr3	179604806	179784179	ENSG00000288698_n.t.	0	+	179604806	179784179	200,200,200
 chr3	179652729	179804368	USP13_-0.11	22	+	179652729	179804368	140,140,140
@@ -220,7 +224,7 @@ chr3	183614489	183629694	ENSG00000303080_n.t.	0	-	183614489	183629694	200,200,20
 chr3	183630106	183633255	ENSG00000302739_n.t.	0	+	183630106	183633255	200,200,200
 chr3	183635601	183693117	KLHL24_-0.51	102	+	183635601	183693117	140,140,140
 chr3	183697747	183812809	YEATS2_-0.47	94	+	183697747	183812809	140,140,140
-track name="BST280 motifs CORE" description="BST280 SOX2 deep dive: JASPAR 2024 CORE hits (p<5e-5) of predicted regulators IRF1, FOXD2, ZNF418" visibility=pack itemRgb="On"
+track name="BST280 motifs CORE" description="BST280 SOX2 deep dive: JASPAR 2024 CORE hits (p<5e-5) of predicted regulators IRF1, FOXD2, ZNF418" visibility=dense itemRgb="On"
 chr3	181663054	181663069	ZNF418_MA1980.1	451	-	181663054	181663069	230,159,0
 chr3	181666989	181667000	IRF1_MA0050.4	798	-	181666989	181667000	0,158,115
 chr3	181667772	181667783	IRF1_MA0050.4	543	-	181667772	181667783	0,158,115
@@ -1007,7 +1011,7 @@ chr3	181764235	181764264	ZNF879_UN1262.1	697	+	181764235	181764264	86,180,233
 chr3	181764237	181764266	ZNF879_UN1262.1	697	+	181764237	181764266	86,180,233
 chr3	181764241	181764270	ZNF879_UN1262.1	757	+	181764241	181764270	86,180,233
 chr3	181764420	181764432	ZNF182_UN0597.1	569	-	181764420	181764432	106,61,154
-track name="BST280 UniBind SOX2" description="BST280 SOX2 deep dive: UniBind Robust SOX2 ChIP-seq sites (orange = squamous carcinoma lines HNSCC, KYSE70, TT; grey = other cells)" visibility=pack itemRgb="On"
+track name="BST280 UniBind SOX2" description="BST280 SOX2 deep dive: UniBind Robust SOX2 ChIP-seq sites (orange = squamous carcinoma lines HNSCC, KYSE70, TT; grey = other cells)" visibility=dense itemRgb="On"
 chr3	181681828	181681839	SOX2_kyse70	1000	-	181681828	181681839	213,94,0
 chr3	181686294	181686305	SOX2_kyse70	1000	+	181686294	181686305	213,94,0
 chr3	181687415	181687426	SOX2_kyse70	1000	+	181687415	181687426	213,94,0
@@ -1047,7 +1051,7 @@ chr3	181756904	181756915	SOX2_HUES64--embryonic-stem-cells-	1000	-	181756904	181
 chr3	181756907	181756922	SOX2_HUES64--embryonic-stem-cells-	1000	+	181756907	181756922	140,140,140
 chr3	181756986	181756997	SOX2_esc	1000	+	181756986	181756997	140,140,140
 chr3	181758125	181758136	SOX2_kyse70	1000	+	181758125	181758136	213,94,0
-track name="BST280 UniBind partners" description="BST280 SOX2 deep dive: UniBind Robust sites of squamous partners TP63 (pink), KLF5 (green), GRHL2 (blue), ELF3 (orange)" visibility=pack itemRgb="On"
+track name="BST280 UniBind partners" description="BST280 SOX2 deep dive: UniBind Robust sites of squamous partners TP63 (pink), KLF5 (green), GRHL2 (blue), ELF3 (orange)" visibility=dense itemRgb="On"
 chr3	181664137	181664155	TP63_keratinocytes	1000	+	181664137	181664155	204,121,167
 chr3	181664137	181664155	TP63_human-keratinocytes	1000	+	181664137	181664155	204,121,167
 chr3	181664137	181664155	TP63_MCF10A--breast-epithelial-cells-	1000	+	181664137	181664155	204,121,167

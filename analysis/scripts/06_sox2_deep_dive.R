@@ -456,13 +456,24 @@ bed_win <- data.table(chrom = P$chr, chromStart = c(P$prom_win[1], P$enh_win[1])
 ucsc_file <- file.path(ores, "06_sox2_ucsc_custom_tracks.txt")
 con <- file(ucsc_file, "w")
 writeLines(sprintf("browser position %s:%d-%d", P$chr, P$enh_win[1], P$enh_win[2]), con)
-writeLines("browser pack encodeCcreCombined", con)   # two native hg38 tracks, names checked against UCSC's track list
+# Native hg38 tracks. "hide all" first, so the view does not depend on whatever the
+# browser session happened to be showing; then switch on only what the slide needs.
+# Every track id below was checked against UCSC's own hg38 track list.
+writeLines(c(
+  "browser hide all",
+  "browser pack knownGene",                  # GENCODE V50
+  "browser dense encodeCcreCombined",        # ENCODE3 cCREs: the registry the 99-cCRE count came from
+  "browser full wgEncodeRegMarkH3k27ac",     # Layered H3K27Ac
+  "browser dense phyloP100way"               # conservation, phyloP only
+), con)
+# left hidden by "hide all": cCREregistry (ENCODE4, the second registry), multiz100way
+# (the per-species alignment rows inside the Conservation composite), phastCons100way, rmsk.
 w_trk <- function(name, desc, bed, vis = "pack") { writeLines(sprintf('track name="%s" description="%s" visibility=%s itemRgb="On"', name, desc, vis), con)
   write.table(bed, con, sep = "\t", quote = FALSE, row.names = FALSE, col.names = FALSE) }
 w_trk("BST280 LUSC vs GTEx", "BST280 SOX2 deep dive: LUSC vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)", bed_lfc("LUSC"))
 w_trk("BST280 LUAD vs GTEx", "BST280 SOX2 deep dive: LUAD vs GTEx lung log2FC (limma; orange up, blue down, grey not DE, n.t. not tested)", bed_lfc("LUAD"))
 core_ids <- jm$matrix_id[jm$collection %in% "CORE"]
-w_trk("BST280 motifs CORE", "BST280 SOX2 deep dive: JASPAR 2024 CORE hits (p<5e-5) of predicted regulators IRF1, FOXD2, ZNF418", bed_hits[sub(".*_", "", name) %in% core_ids])
+w_trk("BST280 motifs CORE", "BST280 SOX2 deep dive: JASPAR 2024 CORE hits (p<5e-5) of predicted regulators IRF1, FOXD2, ZNF418", bed_hits[sub(".*_", "", name) %in% core_ids], "dense")
 w_trk("BST280 motifs UNVALIDATED", "BST280 SOX2 deep dive: JASPAR UNVALIDATED hits (p<5e-5) of ZNF182, ZNF879; about 85% fall in repeats", bed_hits[!sub(".*_", "", name) %in% core_ids], "hide")
 ## UniBind Robust ChIP-seq sites (committed in 06_sox2_external): SOX2 on its own locus, and its squamous partners
 ub_dir  <- file.path(base, "analysis/results/06_sox2_external"); sq_re <- "hnsc|kyse|^tt$"
@@ -473,8 +484,8 @@ ub_all  <- fread(file.path(ub_dir, "unibind_robust_gene+-50kb.csv"))
 partner_col <- c(TP63 = "#CC79A7", KLF5 = "#009E73", GRHL2 = "#56B4E9", ELF3 = "#E69F00")
 bed_ub_part <- unique(ub_all[tf_name %in% names(partner_col), .(chrom, chromStart = start, chromEnd = end, name = paste0(tf_name, "_", gsub("[^A-Za-z0-9._-]+", "_", cell_line)),
                                                                score = 1000L, strand, thickStart = start, thickEnd = end, itemRgb = rgb_of(partner_col[tf_name]))])
-w_trk("BST280 UniBind SOX2", "BST280 SOX2 deep dive: UniBind Robust SOX2 ChIP-seq sites (orange = squamous carcinoma lines HNSCC, KYSE70, TT; grey = other cells)", bed_ub_sox2)
-w_trk("BST280 UniBind partners", "BST280 SOX2 deep dive: UniBind Robust sites of squamous partners TP63 (pink), KLF5 (green), GRHL2 (blue), ELF3 (orange)", bed_ub_part)
+w_trk("BST280 UniBind SOX2", "BST280 SOX2 deep dive: UniBind Robust SOX2 ChIP-seq sites (orange = squamous carcinoma lines HNSCC, KYSE70, TT; grey = other cells)", bed_ub_sox2, "dense")
+w_trk("BST280 UniBind partners", "BST280 SOX2 deep dive: UniBind Robust sites of squamous partners TP63 (pink), KLF5 (green), GRHL2 (blue), ELF3 (orange)", bed_ub_part, "dense")
 w_trk("BST280 windows", "BST280 SOX2 deep dive: promoter (-1 kb/+500 bp) and gene +-50 kb windows", bed_win)
 close(con); cat("UCSC custom track file:", ucsc_file, length(readLines(ucsc_file)), "lines\n")
 
