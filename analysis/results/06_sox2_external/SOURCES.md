@@ -72,3 +72,32 @@ Background for the talk only: no number here enters the deep-dive results.
 
 The NCBI Gene record (Gene ID 6657) was read in the browser rather than saved here; `06_sox2_literature.md` records its contents.
 No clinical variable (stage, sex, age, survival) was used anywhere in this deep dive.
+
+## cnv_driver_genes_pancancer.csv
+
+Amplification and deep-deletion counts for 78 canonical CNV driver genes in two pan-cancer cBioPortal
+cohorts, fetched 2026-12-14 with `cbioportal_cna_in_gene(gene, study, event_type="HOMDEL_AND_AMP")`.
+
+- `msk_impact_2017` — MSK-IMPACT Clinical Sequencing Cohort, 10,945 samples with CNA. Targeted panel, so a
+  gene the panel does not cover returns 0. Twelve genes come back as a flat 0 here while PCAWG shows 1-9%
+  (ZNF217, SKP2, KAT6A, GATA6, KLF5, MTAP, FHIT, CSMD1, WWOX, MACROD2, LRP1B, RBFOX1): read those as
+  not covered, not as unaltered.
+- `pancan_pcawg_2020` — ICGC/TCGA Pan-cancer Analysis of Whole Genomes, 2,703 samples with CNA. Whole
+  genomes, so every gene is covered; this is the column to rank on.
+
+The two cohorts disagree on absolute level by roughly three- to eightfold (PCAWG higher) because the
+calling thresholds and the cohort composition differ: MSK-IMPACT is advanced and metastatic clinical
+disease on a panel, PCAWG is primary tumours on whole genomes. The *ranking* agrees for genes both
+cover; the percentages are not interchangeable and should not be mixed in one statement.
+
+Gene list drawn from the pan-cancer SCNA literature (Beroukhim 2010 doi:10.1038/nature08822;
+Zack 2013 doi:10.1038/ng.2760; Taylor 2018 doi:10.1016/j.ccell.2018.03.007) and the COSMIC Cancer Gene
+Census (Sondka 2018 doi:10.1038/s41568-018-0060-1). Frequencies are computed here, not taken from those
+papers. Frequency alone does not establish driver status: the fragile-site genes (FHIT, CSMD1, WWOX,
+MACROD2, LRP1B, RBFOX1, PTPRD) rank high on deletion because they are large and sit on unstable regions,
+and several high-ranking amplifications (MCL1 and MDM4 on 1q, ZNF217 on 20q13, SKP2 near TERT on 5p) are
+at least partly broad-gain passengers. GISTIC-style focality testing (Mermel 2011
+doi:10.1186/gb-2011-12-4-r41) is what separates the two.
+
+SOX2 sits 12th of the 40 amplified candidates pan-cancer (7.33%, 198 of 2,703 in PCAWG), against 39.8%
+in LUSC alone — the lineage-restricted pattern the deep dive rests on.
