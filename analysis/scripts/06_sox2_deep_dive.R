@@ -459,8 +459,20 @@ writeLines(sprintf("browser position %s:%d-%d", P$chr, P$enh_win[1], P$enh_win[2
 # Native hg38 tracks. "hide all" first, so the view does not depend on whatever the
 # browser session happened to be showing; then switch on only what the slide needs.
 # Every track id below was checked against UCSC's own hg38 track list.
+# "hide all" alone did not stick when the file was re-uploaded into an existing
+# session (the hg38 default tracks all came back), so each unwanted track is also
+# named explicitly below. One more, the olive "H3K27ac (Layered)" organ/tissue
+# average, has no id confirmed against UCSC's track list and must go from the UI.
 writeLines(c(
   "browser hide all",
+  "browser hide refSeqComposite",        # RefSeq Curated + the rest of the RefSeq composite
+  "browser hide mane",                   # MANE Select
+  "browser hide omimContainer",          # OMIM Alleles and OMIM Genes
+  "browser hide dbSnp155Common",         # Common dbSNP(155)
+  "browser hide gtexGeneV8",             # GTEx Gene V8 expression bars
+  "browser hide cCREregistry",           # ENCODE4 cCREs; ENCODE3 is the registry the 99-cCRE count came from
+  "browser hide multiz100way",           # the per-species alignment rows inside Conservation
+  "browser hide rmsk",                   # RepeatMasker
   "browser pack knownGene",                  # GENCODE V50
   "browser dense encodeCcreCombined",        # ENCODE3 cCREs: the registry the 99-cCRE count came from
   "browser full wgEncodeRegMarkH3k27ac",     # Layered H3K27Ac

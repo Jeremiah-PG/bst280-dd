@@ -82,3 +82,31 @@ the lineage this project is about. Clicking the track opens its cell-line checkb
 human epidermal keratinocyte, a squamous lineage) and NHLF (normal human lung fibroblast) are the two
 that bear on the argument. This has not been exported or counted yet, so the current section E text
 still describes the H1 signal.
+
+## 12_ucsc_gene_50kb_dense_tracks.pdf (15 Dec 2026) — what the dense setting bought, and what still failed
+
+Exported after re-uploading the track file with the `browser` block and the three `dense` tracks.
+Measured against `10_ucsc_gene_50kb_final.pdf`:
+
+| | 10_final | 12_dense |
+|---|---|---|
+| page height | 836 pt | 461 pt |
+| characters of text on the page | 7,419 | 2,441 |
+| per-hit `IRF1_*` motif labels | 46 | 0 |
+| `BST280 motifs UNVALIDATED` | shown | hidden |
+| `SOX2_+5.26` present | yes | yes |
+| most common glyph height | 3.6 pt | 3.4 pt |
+
+The custom-track half worked: 45% shorter page, a third of the text, and no per-feature label soup.
+
+Two things did not. **`browser hide all` was ignored** on re-upload into an existing session: every hg38
+default track came back, and six that were not in `10_final` appeared for the first time (RefSeq Curated,
+MANE, OMIM Alleles, OMIM Genes, Common dbSNP(155), GTEx Gene V8, plus the organ/tissue-averaged H3K27ac).
+So the native-track clutter is worse in `12_dense` than in `10_final`, even though the custom tracks are
+better. Each unwanted track is now also named in its own `browser hide <id>` line, which is the ordinary
+documented use and more likely to stick than the global form; the olive "H3K27ac (Layered)" organ/tissue
+average has no id confirmed against UCSC's track list and has to be hidden from the UI.
+
+**The `View > Configuration` settings were not applied.** Glyph height went 3.6 pt to 3.4 pt, so text size
+is still at the default 8, not 14; and the light blue vertical guidelines are still drawn across every
+track. Those two are the remaining legibility gap and cannot be set from the file.

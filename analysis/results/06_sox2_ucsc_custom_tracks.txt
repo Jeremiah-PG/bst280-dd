@@ -1,5 +1,13 @@
 browser position chr3:181661925-181764436
 browser hide all
+browser hide refSeqComposite
+browser hide mane
+browser hide omimContainer
+browser hide dbSnp155Common
+browser hide gtexGeneV8
+browser hide cCREregistry
+browser hide multiz100way
+browser hide rmsk
 browser pack knownGene
 browser dense encodeCcreCombined
 browser full wgEncodeRegMarkH3k27ac
