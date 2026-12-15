@@ -27,7 +27,7 @@ and the diamond shape in E is a drawing artefact, not a density profile.
 | C | measured binding at the locus is SOX2 on itself plus the squamous programme | that the self-binding is squamous-specific: the band also holds ESC and fibroblast datasets |
 | D | SOX2 is 2.5 kb, single-exon, inside a SOX2-OT intron | nothing on its own; it is orientation |
 | E | the promoter sits in a dense regulatory neighbourhood, with a promoter-like element at -267 bp | that the H3K27Ac peak is relevant: it is H1 embryonic stem cells |
-| F | repeats cover 26.5% of the window | anything by itself; its only job is to let you discount B's UNVALIDATED row |
+| F | repeats cover 26.5% of the window, which is the baseline that makes B's 85% mean something | that the two promoter hits are themselves repeat junk - they are not (see below) |
 
 ### Detail that matters in C
 
@@ -44,6 +44,45 @@ pluripotency feature and is not by itself a squamous finding.
 | KLF5 | 6 / 3 | `KLF5_HCC95--squamous-cell-lung-carcinoma` is the single most on-point dataset on the figure: squamous, and lung. Also BICR31 tongue squamous. KATO III (gastric) and HEK293T are not |
 | GRHL2 | 7 / 1 | mostly MCF7 breast cancer, but the one site inside the band is `GRHL2_hbe`, human bronchial epithelial, which is the airway-relevant one |
 | ELF3 | 13 / 7 | weakest: almost every site is `pdac-shctr` or `pdac-koklf5`, pancreatic ductal adenocarcinoma. Calling ELF3 a squamous partner rests on literature, not on this panel |
+
+### Detail that matters in F, and a correction to the argument
+
+26.5% is the share of the 102,512 bp window that RepeatMasker annotates as repeat. On its own it
+says nothing; it is the **null expectation**. If motif hits fell at random, about 26.5% would land
+in repeats. Against that baseline:
+
+| TF | hits | in repeats | |
+|---|---|---|---|
+| ZNF182 | 518 | 438 | 85% |
+| ZNF879 | 156 | 131 | 84% |
+| FOXD2 | 44 | 29 | 66% |
+| IRF1 | 46 | 17 | 37% |
+| ZNF418 | 21 | 2 | 10% |
+| **all** | **785** | **617** | **79%** |
+
+So the scan as a whole is repeat-driven - 79% against a 26.5% baseline, three times over - and the
+two UNVALIDATED matrices are the worst offenders. ZNF418 is the one that behaves well: at 10% it is
+repeat-*depleted*. FOXD2 at 66% deserves more caution than it has been given, since it contributes
+44 of the 111 CORE hits.
+
+For scale: roughly half the human genome is repeat-derived, so at 26.5% this window is actually
+repeat-*poor*. That makes 85% more striking, not less.
+
+**The correction.** It is accurate to say the promoter's two hits come from matrices whose hits are
+84-85% repeat. It would be wrong to let that be heard as "those two hits are repeat junk". They are
+not. Checked individually, both have an empty `repeat_class`, both fall inside an Ensembl
+Regulatory Build **enhancer**, both overlap **11 and 12 ENCODE TF clusters**, and the ZNF879 hit at
+-326 bp also sits on a **phastCons conserved element**. The position is a genuinely occupied
+regulatory spot; what is weak is the claim that *these particular matrices* explain it. State it
+that way - it is both more honest and harder to attack:
+
+> Only two of 785 hits fall in the promoter. Both come from UNVALIDATED matrices that put 84-85% of
+> their hits in repeats, so I do not trust the factor assignment. The two positions themselves are
+> real - not repeat, inside an annotated enhancer, with 11 to 12 ENCODE factors bound there - but
+> nothing ties them to the regulators PANDA predicted.
+
+What 26.5% does **not** indicate: that the region is junk. Transposable elements are co-opted as
+genuine regulatory elements often enough that "in a repeat" is a reason for caution, not dismissal.
 
 ### Detail that matters in E
 
@@ -63,7 +102,8 @@ straight through the promoter being drawn; the two cannot be cleanly separated.
 
 Read B and C together: sequence predicts motifs for the ten regulators across the window, but
 measured binding belongs to SOX2 itself and its squamous partners, and in the promoter the ten
-contribute only two hits, both from matrices F shows cannot be trusted.
+contribute only two hits, from the two matrices F shows are the least trustworthy - though those
+two positions are themselves real regulatory ground, as the F section above sets out.
 
 The stem-cell signal running through C and E means the argument needs one more move, or it walks
 into the obvious objection: *this locus is a known pluripotency hub, so what makes it about lung
