@@ -26,20 +26,35 @@ against a committed result file.
 The respiratory-epithelium role is well established in the literature but is *not* in NCBI's RefSeq
 summary, which names the CNS and the stomach. Attribute it to the literature, not to NCBI.
 
-### 1b. Closing summary  (slide `09_summary.png`)
+### 1b. Closing summary — you close the talk, so this covers the whole presentation  (slide `09_summary.png`)
 
-> Both subtypes change thousands of genes against normal lung and overlap heavily — they differ less
-> in *which* genes change than in *how* those genes are wired. Of 802 transcription factors, SOX2 was
-> the one that hubs a module existing only in LUSC, gains targeting there and not in LUAD, and belongs
-> to no LUAD module at all. The cause is copy number: amplified in 40% of LUSC against 2% of LUAD,
-> expression tracking amplification in LUSC alone, and almost never mutated. The consequence is a
-> shift toward cell-cycle genes and away from the immune and ciliated-airway programmes of normal
-> lung. At the locus, the regulators our network predicted leave almost no mark — two motif hits in
-> the promoter, both from matrices that land most of their hits in repeats. What occupies it is SOX2
-> itself, with TP63, KLF5 and GRHL2.
+One-line summary of the presentation:
 
-Close on: *a gene where losing one copy prevents an eye forming is exactly the gene where gaining
-copies should do damage.*
+> **LUAD and LUSC change many of the same genes but wire them differently — and SOX2 is where that
+> difference is sharpest.**
+
+Spoken close, about 60 seconds:
+
+> We asked what separates lung adenocarcinoma from lung squamous carcinoma. At the level of single
+> genes, less than you might expect: both change thousands against normal lung, 3,119 of them shared,
+> and over 97% of those move in the same direction whatever threshold we use.
+>
+> The difference is in the wiring. Built separately, most co-expression modules have a counterpart in
+> the other subtype — but a few have none, and the clearest is a keratinization programme that only
+> LUSC builds. The regulatory networks agreed with the expression ranking almost everywhere the two
+> could be compared.
+>
+> That pointed us at SOX2: of 802 transcription factors, the one that hubs a module existing only in
+> LUSC, gains targeting there and not in LUAD, and belongs to no LUAD module at all. A stem-cell
+> factor that normal lung switches off, amplified back on in 40% of squamous tumours, swapping its
+> partner from OCT4 to p63 and rebuilding a proliferative programme around itself.
+>
+> So these two cancers differ less in **which** genes they change than in **how** those genes are
+> connected — and SOX2 is where that difference is sharpest.
+
+The 3,119 shared genes and the 97% direction agreement are from slide 6; the keratinization module
+with no LUAD twin is slide 11; the network-versus-expression agreement is slide 12. Check those three
+with whoever presented them before you quote them.
 
 ## 2. Rubric gaps still open
 
