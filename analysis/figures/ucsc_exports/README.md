@@ -110,3 +110,26 @@ average has no id confirmed against UCSC's track list and has to be hidden from 
 **The `View > Configuration` settings were not applied.** Glyph height went 3.6 pt to 3.4 pt, so text size
 is still at the default 8, not 14; and the light blue vertical guidelines are still drawn across every
 track. Those two are the remaining legibility gap and cannot be set from the file.
+
+## Corrected scatter (15 Dec 2026)
+
+`../04b_scatter_LUAD_vs_LUSC_change_teamnames.png` redraws `04b_scatter_LUAD_vs_LUSC_change.png` from
+`results/04b_tf_module_targeting.csv`. Only the panel headers changed: WGCNA colour names became the
+team's module numbers, mapped by gene count and confirmed against slides 9-11.
+
+| WGCNA | team | genes | r |
+|---|---|---|---|
+| LUSC:red | LUSC-6 Keratinization / squamous differentiation | 275 | -0.25 |
+| LUSC:magenta | LUSC-9 SOX2 / xenobiotic metabolism | 218 | 0.37 |
+| LUSC:purple | LUSC-10 Chr3q genes (likely copy gain) | 197 | 0.91 |
+| LUSC:pink | LUSC-8 Alveolar lineage / surfactant (NKX2-1) | 243 | 0.80 |
+| LUAD:green | LUAD-5 Normal-lung genes (ADH1B, TCF21) | 445 | 0.97 |
+| LUAD:brown | LUAD-3 Rho GTPase / phosphoinositide signalling | 659 | 0.94 |
+
+All six r values recomputed here match the original figure exactly, so the redraw reproduces the
+analysis and changes only the labels. Gene counts are the DE universe scored by PANDA, which is why
+LUSC-9 reads 218 here and 220 on slide 10.
+
+`../04b_scatter_LUSC9_slide.png` is the LUSC-9 panel alone at 13.33 x 7.5 in with 18 pt text, for the
+talk; it is also `slides/slide13_why_sox2.png`. The six-panel version is a backup figure: at slide
+size its labels fall to about 7 pt, which is print size, not projection size.
