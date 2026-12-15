@@ -13,35 +13,33 @@ against a committed result file.
 - The targets slide is in as slide 18, and the mechanism (HMG box, OCT4 to p63) has reached the notes.
 - Slide 17 now lists **all five** promoter-like elements, downstream one included.
 
-## 1. Must fix
+## 1. Two passages
 
-**1.1 Slide 17, caption "f. Predicted regulator motifs" is still wrong.** Panel f is conservation and
-repeats — the RepeatMasker and Multiz tracks. It is the only caption in the section that names the
-wrong data. Replace with:
+### 1a. The biology, from NCBI  (for the function slide / to speak)
 
-> f. Conservation and repeats — 26.5% of the window is repeat
+> An intronless, single-exon gene lying inside a SOX2-OT intron. Its HMG box binds the DNA **minor
+> groove and bends the helix**, so SOX2 shapes chromatin as much as it recruits machinery. NCBI
+> describes it as a regulator of embryonic development and cell fate, required for stem-cell
+> maintenance in the CNS. Losing one copy prevents an eye forming — **dosage, not presence, is the
+> biologically active variable.**
 
-**1.2 Slide 17 note contains a sentence that states the opposite of your result.** Current text:
+The respiratory-epithelium role is well established in the literature but is *not* in NCBI's RefSeq
+summary, which names the CNS and the stomach. Attribute it to the literature, not to NCBI.
 
-> "A motif placed at random would land in a repeat region which is about probability of 79% in out case"
+### 1b. Closing summary  (slide `09_summary.png`)
 
-79% is *your* number, not chance. Replace the whole repeat passage with:
+> Both subtypes change thousands of genes against normal lung and overlap heavily — they differ less
+> in *which* genes change than in *how* those genes are wired. Of 802 transcription factors, SOX2 was
+> the one that hubs a module existing only in LUSC, gains targeting there and not in LUAD, and belongs
+> to no LUAD module at all. The cause is copy number: amplified in 40% of LUSC against 2% of LUAD,
+> expression tracking amplification in LUSC alone, and almost never mutated. The consequence is a
+> shift toward cell-cycle genes and away from the immune and ciliated-airway programmes of normal
+> lung. At the locus, the regulators our network predicted leave almost no mark — two motif hits in
+> the promoter, both from matrices that land most of their hits in repeats. What occupies it is SOX2
+> itself, with TP63, KLF5 and GRHL2.
 
-> Repeats cover 26.5% of this window, so a motif placed at random would land in one about a quarter of
-> the time. In our scan 79% of the 785 hits land in repeats — three times chance — and for the two
-> UNVALIDATED matrices it is 85% and 84%.
-
-**1.3 Slide 17: 63 + 30 + 5 = 98, not 99.** The 99th element is a CTCF-only site. Add "and 1 CTCF-only
-element" so the arithmetic closes.
-
-**1.4 Slide 14 has four figures and no title.** It is the densest slide in the whole deck and carries
-your headline result. Either give it a title — "SOX2 is 38-fold up in LUSC, and amplified in 40% of
-LUSC tumours" — or split it: expression (violin + tissue rank) on one slide, cause (copy number +
-pan-cancer) on the next.
-
-**1.5 Two lettering schemes collide.** Slide 13 is "A", slide 14 is "B" and "C", then slides 15-17 run
-"a" through "f". Upper-case A and lower-case a are different figures. Either letter everything a-h in
-presentation order, or drop the letters and rely on captions.
+Close on: *a gene where losing one copy prevents an eye forming is exactly the gene where gaining
+copies should do damage.*
 
 ## 2. Rubric gaps still open
 
@@ -175,10 +173,15 @@ that those particular matrices explain it.
 > One honest caveat: these are network-inferred edges. The gained targets are actually depleted of
 > SOX2's own binding motif, so we are not claiming direct binding at each one.
 
-## 4. Smaller corrections
+## 4. Corrections
 
 | Slide | Now | Change to |
 |---|---|---|
+| 17 | caption "f. Predicted regulator motifs" | **"f. Conservation and repeats — 26.5% of the window is repeat"**. Panel f is not motifs; it is the only caption in the section naming the wrong data |
+| 17 note | "a motif placed at random ... about probability of 79% in out case" | **79% is our figure, not chance.** Chance is 26.5%. Use the wording in the slide-17 notes above — as written it inverts the argument |
+| 17 note | "63 distal, 30 proximal, 5 promoter-like" (= 98) | add "**and 1 CTCF-only element**" so the count reaches 99 |
+| 14 | four figures, no title | title it, or split expression from cause |
+| 13 / 14 vs 15-17 | "A", "B", "C" then "a"-"f" | one scheme: letter everything in presentation order, or drop letters |
 | 14 | "Cancer's ranked by SOX2 amplification" | "Cancers ranked by SOX2 amplification" |
 | 14 note | "minor grove" | "minor groove" |
 | 14 note | "increased enrichement" | "enrichment" |
