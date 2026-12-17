@@ -538,3 +538,9 @@ sm <- c("# SOX2 deep dive: numbers from 06_sox2_deep_dive.R", "",
   sprintf("- GTEx v8 lung: median %s TPM, rank %d of %d tissues", f(gts[tissue == "Lung"]$median_tpm), match("Lung", gts$tissue), nrow(gts)))
 writeLines(sm, file.path(ores, "06_sox2_summary.md"))
 cat("06 finished", format(Sys.time()), "| took", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), "min\n"); graphics.off()
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 06_sessionInfo.txt beside the other results.
+sink(file.path(res, "06_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

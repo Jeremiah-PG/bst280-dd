@@ -171,3 +171,9 @@ nums <- list(fold = fc, n = n, cbio = sm, ub_sites = nrow(ub), ub_squam = ub[, s
 saveRDS(nums, file.path(ores, "07_slide_numbers.rds"))
 print(nums[c("ub_sites", "ub_squam", "ub_ccre", "ub_cons", "ub_prom", "prom_factors", "prom_sites")])
 cat("07 finished", format(Sys.time()), "\n"); graphics.off()
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 07_sessionInfo.txt beside the other results.
+sink(file.path(res, "07_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())
